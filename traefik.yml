@@ -1,0 +1,18 @@
+api:
+  insecure: true  # 开发环境允许不安全的 API 访问
+
+providers:
+  docker:
+    exposedByDefault: false  # 不默认暴露所有容器
+  file:
+    filename: /etc/traefik/dynamic/traefik_dynamic.yml
+    watch: true
+
+entryPoints:
+  web:
+    address: ":80"
+  websecure:
+    address: ":443"
+
+# 动态 TLS 配置已迁移至 /etc/traefik/dynamic/traefik_dynamic.yml
+
